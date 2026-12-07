@@ -17,6 +17,10 @@ import (
 const DefaultChunkSize = 128
 const MaxChunkSize = 0xffffff // 5.4.1
 
+// DefaultMaxAMFMessageSize bounds command, data and shared object messages,
+// whose bodies are decoded as AMF.
+const DefaultMaxAMFMessageSize = 64 * 1024
+
 type StreamControlState struct {
 	chunkSize           uint32
 	ackWindowSize       int32
@@ -39,6 +43,7 @@ type StreamControlStateConfig struct {
 	MaxBandwidthWindowSize     int32
 
 	MaxMessageSize    uint32
+	MaxAMFMessageSize uint32
 	MaxMessageStreams int
 }
 
@@ -87,6 +92,10 @@ func (cb *StreamControlStateConfig) normalize() *StreamControlStateConfig {
 
 	if c.MaxMessageSize == 0 {
 		c.MaxMessageSize = MaxChunkSize // as same as chunk size
+	}
+
+	if c.MaxAMFMessageSize == 0 {
+		c.MaxAMFMessageSize = DefaultMaxAMFMessageSize
 	}
 
 	return &c

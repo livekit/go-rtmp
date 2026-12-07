@@ -241,6 +241,11 @@ func (cs *ChunkStreamer) readChunk() (*ChunkStreamReader, error) {
 		return nil, errors.New("unsupported chunk")
 	}
 
+	if limit := cs.config.MaxAMFMessageSize; isAMFMessage(message.TypeID(reader.messageTypeID)) && reader.messageLength > limit {
+		return nil, errors.Errorf("AMF message too large: TypeID = %d, Length = %d, Limit = %d",
+			reader.messageTypeID, reader.messageLength, limit)
+	}
+
 	//cs.logger.Debugf("(READ) MessageLength = %d, Current = %d", reader.messageLength, reader.buf.Len())
 
 	expectLen := int(reader.messageLength) - reader.buf.Len()
@@ -481,4 +486,18 @@ func (sched *chunkStreamerWriterSched) Close() error {
 	close(sched.stopCh)
 
 	return nil
+}
+
+func isAMFMessage(typeID message.TypeID) bool {
+	switch typeID {
+	case message.TypeIDDataMessageAMF3,
+		message.TypeIDSharedObjectMessageAMF3,
+		message.TypeIDCommandMessageAMF3,
+		message.TypeIDDataMessageAMF0,
+		message.TypeIDSharedObjectMessageAMF0,
+		message.TypeIDCommandMessageAMF0:
+		return true
+	default:
+		return false
+	}
 }
