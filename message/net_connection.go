@@ -8,9 +8,9 @@
 package message
 
 import (
+	"github.com/livekit/go-amf0"
 	"github.com/mitchellh/mapstructure"
 	"github.com/pkg/errors"
-	"github.com/yutopp/go-amf0"
 )
 
 type NetConnectionConnectCode string

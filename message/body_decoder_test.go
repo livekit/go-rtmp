@@ -11,8 +11,8 @@ import (
 	"bytes"
 	"testing"
 
+	"github.com/livekit/go-amf0"
 	"github.com/stretchr/testify/require"
-	"github.com/yutopp/go-amf0"
 )
 
 func TestDecodeDataMessageAtsetDataFrame(t *testing.T) {
