@@ -20,6 +20,7 @@ import (
 	"github.com/fortytw2/leaktest"
 	"github.com/stretchr/testify/require"
 
+	"github.com/livekit/go-amf0"
 	"github.com/livekit/go-rtmp/message"
 )
 
@@ -540,4 +541,35 @@ func BenchmarkStreamerMultipleChunkRead(b *testing.B) {
 			b.Error(err)
 		}
 	}
+}
+
+func TestChunkStreamerRejectsArrayLongerThanMessage(t *testing.T) {
+	buf := new(bytes.Buffer)
+	inbuf := bufio.NewReaderSize(buf, 2048)
+	outbuf := bufio.NewWriterSize(buf, 2048)
+	streamer := NewChunkStreamer(inbuf, outbuf, nil)
+
+	body := []byte{byte(amf0.MarkerStrictArray), 0x01, 0x00, 0x00, 0x00, byte(amf0.MarkerNull)}
+	err := streamer.Write(context.Background(), 3, 0, &ChunkMessage{
+		Message: &message.CommandMessage{
+			CommandName:   "connect",
+			TransactionID: 1,
+			Encoding:      message.EncodingTypeAMF0,
+			Body:          bytes.NewReader(body),
+		},
+	})
+	require.NoError(t, err)
+	_, err = streamer.NewChunkWriter(context.Background(), 3) // wait for writing
+	require.NoError(t, err)
+
+	var cmsg ChunkMessage
+	_, _, err = streamer.Read(&cmsg)
+	require.NoError(t, err)
+	cmd := cmsg.Message.(*message.CommandMessage)
+
+	var v interface{}
+	err = message.NewAMFDecoder(cmd.Body, cmd.Encoding).Decode(&v)
+	var decErr *amf0.DecodeError
+	require.ErrorAs(t, err, &decErr)
+	require.Contains(t, decErr.Error(), "exceeds remaining bytes")
 }

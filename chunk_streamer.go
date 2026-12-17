@@ -8,6 +8,7 @@
 package rtmp
 
 import (
+	"bytes"
 	"context"
 	"io"
 	"math"
@@ -100,7 +101,8 @@ func (cs *ChunkStreamer) Read(cmsg *ChunkMessage) (int, uint32, error) {
 		return 0, 0, err
 	}
 
-	cs.msgDec.Reset(reader)
+	// go-amf0 checks array lengths against the unread bytes only for readers such as *bytes.Reader.
+	cs.msgDec.Reset(bytes.NewReader(reader.buf.Bytes()))
 	if err := cs.msgDec.Decode(message.TypeID(reader.messageTypeID), &cmsg.Message); err != nil {
 		return 0, 0, err
 	}
