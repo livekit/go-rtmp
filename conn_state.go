@@ -10,8 +10,9 @@ package rtmp
 import (
 	"math"
 
-	"github.com/livekit/go-rtmp/message"
 	"github.com/pkg/errors"
+
+	"github.com/livekit/go-rtmp/message"
 )
 
 const DefaultChunkSize = 128

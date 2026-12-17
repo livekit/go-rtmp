@@ -18,9 +18,9 @@ import (
 	"time"
 
 	"github.com/fortytw2/leaktest"
-	"github.com/livekit/go-amf0"
 	"github.com/stretchr/testify/require"
 
+	"github.com/livekit/go-amf0"
 	"github.com/livekit/go-rtmp/message"
 )
 

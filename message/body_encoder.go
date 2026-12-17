@@ -8,8 +8,9 @@
 package message
 
 import (
-	"github.com/livekit/go-amf0"
 	"github.com/pkg/errors"
+
+	"github.com/livekit/go-amf0"
 )
 
 func EncodeBodyAnyValues(e AMFEncoder, v AMFConvertible) error {

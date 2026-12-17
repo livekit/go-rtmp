@@ -4,8 +4,9 @@ import (
 	"io"
 	"net"
 
-	"github.com/livekit/go-rtmp"
 	log "github.com/sirupsen/logrus"
+
+	"github.com/livekit/go-rtmp"
 )
 
 func main() {

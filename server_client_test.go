@@ -13,10 +13,10 @@ import (
 	"net"
 	"testing"
 
-	"github.com/livekit/go-amf0"
 	"github.com/sirupsen/logrus"
 	"github.com/stretchr/testify/require"
 
+	"github.com/livekit/go-amf0"
 	"github.com/livekit/go-rtmp/message"
 )
 

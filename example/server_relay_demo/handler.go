@@ -5,10 +5,11 @@ import (
 	"io"
 	"log"
 
-	"github.com/livekit/go-rtmp"
-	rtmpmsg "github.com/livekit/go-rtmp/message"
 	"github.com/pkg/errors"
 	flvtag "github.com/yutopp/go-flv/tag"
+
+	"github.com/livekit/go-rtmp"
+	rtmpmsg "github.com/livekit/go-rtmp/message"
 )
 
 var _ rtmp.Handler = (*Handler)(nil)
