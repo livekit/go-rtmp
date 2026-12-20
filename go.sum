@@ -5,8 +5,8 @@ github.com/hashicorp/errwrap v1.1.0 h1:OxrOeh75EUXMY8TBjag2fzXGZ40LB6IKw45YeGUDY
 github.com/hashicorp/errwrap v1.1.0/go.mod h1:YH+1FKiLXxHSkmPseP+kNlulaMuP3n2brvKWEqk/Jc4=
 github.com/hashicorp/go-multierror v1.1.0 h1:B9UzwGQJehnUY1yNrnwREHc3fGbC2xefo8g4TbElacI=
 github.com/hashicorp/go-multierror v1.1.0/go.mod h1:spPvp8C1qA32ftKqdAHm4hHTbPw+vmowP0z+KUhOZdA=
-github.com/livekit/go-amf0 v0.0.0-20261217183135-5234efebd5ca h1:bVKDLyC6F3Fvue81XmBCvVRoYwvNolmrsJ4vOxHVXHw=
-github.com/livekit/go-amf0 v0.0.0-20261217183135-5234efebd5ca/go.mod h1:ffxd540fugLfpChfrNGND4enqCHaNnM4U8aMB7IO4Lc=
+github.com/livekit/go-amf0 v0.0.0-20261218165118-0898994c9f28 h1:9k3VL+Lv6xDRcG9SiCsL18DdOSoUC6IiPrLZcmYPtDk=
+github.com/livekit/go-amf0 v0.0.0-20261218165118-0898994c9f28/go.mod h1:ffxd540fugLfpChfrNGND4enqCHaNnM4U8aMB7IO4Lc=
 github.com/mitchellh/mapstructure v1.5.0 h1:jeMsZIYE/09sWLaz43PL7Gy6RuMjD2eJVyuac5Z2hdY=
 github.com/mitchellh/mapstructure v1.5.0/go.mod h1:bFUtVrKA4DC2yAKiSyO/QUcy7e+RRV2QTWOzhPopBRo=
 github.com/pkg/errors v0.9.1 h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=
